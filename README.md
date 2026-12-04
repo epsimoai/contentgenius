@@ -12,17 +12,61 @@ npx skills add epsimoai/contentgenius
 
 The `skills` CLI needs Node.js 22.20 or later.
 
-Supported agent tools:
+### Claude Code
 
-| Agent tool | Command | Project path | Global path (with `-g`) |
-| --- | --- | --- | --- |
-| Claude Code | `npx skills add epsimoai/contentgenius -a claude-code` | `.claude/skills/contentgenius/` | `~/.claude/skills/contentgenius/` |
-| OpenAI Codex CLI | `npx skills add epsimoai/contentgenius -a codex` | `.agents/skills/contentgenius/` | `~/.agents/skills/contentgenius/` |
-| Cursor | `npx skills add epsimoai/contentgenius -a cursor` | `.agents/skills/contentgenius/` | `~/.cursor/skills/contentgenius/` |
-| Kiro (IDE and CLI) | `npx skills add epsimoai/contentgenius -a kiro-cli` | `.kiro/skills/contentgenius/` | `~/.kiro/skills/contentgenius/` |
-| Other tools | `npx skills add epsimoai/contentgenius`, then pick the tool | per tool | per tool |
+Install it as a plugin from the [Epsimo AI marketplace](https://github.com/epsimoai/marketplace). In a Claude Code session:
 
-In the Kiro IDE you can also import the skill from GitHub with the URL `https://github.com/epsimoai/contentgenius/tree/main/skills/contentgenius`. See the [skills CLI agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) for other tools.
+```
+/plugin marketplace add epsimoai/marketplace
+/plugin install contentgenius@epsimoai
+```
+
+From a terminal, the same steps are `claude plugin marketplace add epsimoai/marketplace` and `claude plugin install contentgenius@epsimoai`. The plugin's skill runs as `/contentgenius:contentgenius`.
+
+Or install it as a personal skill in `~/.claude/skills/contentgenius/` (drop `-g` for the project folder `.claude/skills/contentgenius/`):
+
+```bash
+npx skills add epsimoai/contentgenius -a claude-code -g
+```
+
+### Claude.ai and Claude Desktop
+
+Build a ZIP that contains the skill folder, not loose files:
+
+```bash
+git clone https://github.com/epsimoai/contentgenius
+cd contentgenius/skills && zip -r contentgenius.zip contentgenius
+```
+
+In Claude, open Customize > Skills and upload `contentgenius.zip`. Skills need "Code execution and file creation" turned on in Settings > Capabilities. For the skill to call the ContentGenius API, also allow network egress (on Team and Enterprise plans, an owner controls the allowed domains).
+
+### Kiro
+
+```bash
+npx skills add epsimoai/contentgenius -a kiro-cli
+```
+
+This installs into `.kiro/skills/contentgenius/` (with `-g`, `~/.kiro/skills/contentgenius/`). In the Kiro IDE you can instead open the Agent Steering & Skills panel, choose + > Import a skill > Import skill from a repository URL, and paste `https://github.com/epsimoai/contentgenius/tree/main/skills/contentgenius`.
+
+### Cursor
+
+```bash
+npx skills add epsimoai/contentgenius -a cursor
+```
+
+This installs into `.agents/skills/contentgenius/` (with `-g`, `~/.cursor/skills/contentgenius/`). Invoke it with `/` in Agent chat.
+
+### OpenAI Codex
+
+```bash
+npx skills add epsimoai/contentgenius -a codex
+```
+
+This installs into `.agents/skills/contentgenius/` (with `-g`, `~/.agents/skills/contentgenius/`). In Codex you can also ask `$skill-installer` to install `https://github.com/epsimoai/contentgenius/tree/main/skills/contentgenius`. Invoke it with `$contentgenius` or `/skills`.
+
+### Any agent that supports Agent Skills
+
+Run `npx skills add epsimoai/contentgenius` and pick your agent, or copy the `skills/contentgenius/` folder into the agent's skills folder. See the [skills CLI agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) for supported agents and their paths.
 
 ## Credentials
 
@@ -34,7 +78,7 @@ In the Kiro IDE you can also import the skill from GitHub with the URL `https://
 | `CGENIUS_APPSYNC_URL` | Optional | GraphQL endpoint, for publish features |
 | `CGENIUS_APPSYNC_API_KEY` | Optional | GraphQL API key, for publish features |
 
-You need a ContentGenius account. Keep tokens out of chats, prompts and commits.
+Sign in at https://app.cgenius.app with your LeadGenius account (the same account works in both apps), or sign up for a ContentGenius account at https://app.cgenius.app/login?signup. Keep tokens out of chats, prompts and commits.
 
 ## Sample prompt
 

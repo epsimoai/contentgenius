@@ -36,7 +36,7 @@ Get your token from: https://app.cgenius.app/settings/api-tokens
 
 ## Credentials
 
-- Account: you need a ContentGenius account.
+- Account: sign in at https://app.cgenius.app with your LeadGenius account, or sign up for a ContentGenius account at https://app.cgenius.app/login?signup.
 - Get your API token: in the ContentGenius app, open https://app.cgenius.app/settings/api-tokens and create or copy your token.
 
 | Variable | Status | Purpose |

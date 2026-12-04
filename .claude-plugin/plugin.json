@@ -1,0 +1,12 @@
+{
+  "name": "contentgenius",
+  "description": "Create content with ContentGenius: blogs, social posts, emails, proposals, presentations, documents, ideation, brand voice, offers, publishing, video and questionnaires.",
+  "version": "2.0.0",
+  "author": {
+    "name": "Epsimo AI",
+    "url": "https://epsimoai.com"
+  },
+  "homepage": "https://app.cgenius.app",
+  "repository": "https://github.com/epsimoai/contentgenius",
+  "license": "MIT"
+}
