@@ -39,10 +39,21 @@ Get your token from: https://app.cgenius.app/settings/api-tokens
 | Variable | Status | Purpose |
 |----------|--------|---------|
 | `CGENIUS_EPSIMO_TOKEN` | Required | API token, sent as `Authorization: Bearer <CGENIUS_EPSIMO_TOKEN>` |
-| `CGENIUS_ASSISTANT_ID` | Required | AI assistant identifier |
+| `CGENIUS_ASSISTANT_ID` | Required | ID of the assistant that writes the content (see "Find the assistant ID" below) |
 | `CGENIUS_API_BASE_URL` | Optional | API base URL, default `https://app.cgenius.app` |
 
 Publish and scheduling use the same `CGENIUS_EPSIMO_TOKEN` against `https://app.cgenius.app/api/v1` (`/publish/buffer`, `/publish/endpoints`, `/content`). No separate GraphQL endpoint or API key is needed.
+
+### Find the assistant ID
+
+ContentGenius writes with the user's assistants. When `CGENIUS_ASSISTANT_ID` is not set, list them with the token, show each name and ID, and ask the user which one to use (or use the one they named):
+
+```bash
+curl -sS "${CGENIUS_API_BASE_URL:-https://app.cgenius.app}/api/v1/assistants" \
+  -H "Authorization: Bearer $CGENIUS_EPSIMO_TOKEN" | jq '.items[] | {assistant_id, name}'
+```
+
+The token needs AI access (Settings → API Tokens). Then set `export CGENIUS_ASSISTANT_ID="<assistant_id>"` with the chosen value. A 401 `unauthenticated` answer means the token is missing or not valid.
 
 ---
 
