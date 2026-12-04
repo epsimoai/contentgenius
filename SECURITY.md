@@ -25,8 +25,6 @@ No other domains are contacted. The `CGENIUS_API_BASE_URL` environment variable 
 
 - `CGENIUS_EPSIMO_TOKEN` — EpsimoAI authentication token
 - `CGENIUS_ASSISTANT_ID` — AI assistant identifier
-- `CGENIUS_APPSYNC_URL` — GraphQL endpoint (optional)
-- `CGENIUS_APPSYNC_API_KEY` — GraphQL API key (optional)
 
 All secrets must be provided via environment variables. The skill never prompts for or stores secrets.
 

@@ -75,8 +75,6 @@ Run `npx skills add epsimoai/contentgenius` and pick your agent, or copy the `sk
 | `CGENIUS_EPSIMO_TOKEN` | Required | In the ContentGenius app, open https://app.cgenius.app/settings/api-tokens and create or copy your token |
 | `CGENIUS_ASSISTANT_ID` | Required | Your ContentGenius AI assistant identifier |
 | `CGENIUS_API_BASE_URL` | Optional | Defaults to `https://app.cgenius.app` |
-| `CGENIUS_APPSYNC_URL` | Optional | GraphQL endpoint, for publish features |
-| `CGENIUS_APPSYNC_API_KEY` | Optional | GraphQL API key, for publish features |
 
 Sign in at https://app.cgenius.app with your LeadGenius account (the same account works in both apps), or sign up for a ContentGenius account at https://app.cgenius.app/login?signup. Keep tokens out of chats, prompts and commits.
 
@@ -91,12 +89,10 @@ export CGENIUS_API_BASE_URL="https://app.cgenius.app"
 export CGENIUS_EPSIMO_TOKEN="your_token"
 export CGENIUS_ASSISTANT_ID="your_assistant_id"
 
-# Optional (for GraphQL/publish features)
-export CGENIUS_APPSYNC_URL="your_appsync_endpoint"
-export CGENIUS_APPSYNC_API_KEY="your_api_key"
 ```
 
 Get your token from: https://app.cgenius.app/settings/api-tokens
+Publish and scheduling use the same `CGENIUS_EPSIMO_TOKEN` against `https://app.cgenius.app/api/v1` (`/publish/buffer`, `/publish/endpoints`, `/content`). No separate GraphQL endpoint or API key is needed.
 
 ## Available Commands
 

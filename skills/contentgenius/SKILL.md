@@ -27,9 +27,6 @@ export CGENIUS_API_BASE_URL="https://app.cgenius.app"
 export CGENIUS_EPSIMO_TOKEN="your_token"
 export CGENIUS_ASSISTANT_ID="your_assistant_id"
 
-# Optional (for GraphQL/publish features)
-export CGENIUS_APPSYNC_URL="your_appsync_endpoint"
-export CGENIUS_APPSYNC_API_KEY="your_api_key"
 ```
 
 Get your token from: https://app.cgenius.app/settings/api-tokens
@@ -44,8 +41,8 @@ Get your token from: https://app.cgenius.app/settings/api-tokens
 | `CGENIUS_EPSIMO_TOKEN` | Required | API token, sent as `Authorization: Bearer <CGENIUS_EPSIMO_TOKEN>` |
 | `CGENIUS_ASSISTANT_ID` | Required | AI assistant identifier |
 | `CGENIUS_API_BASE_URL` | Optional | API base URL, default `https://app.cgenius.app` |
-| `CGENIUS_APPSYNC_URL` | Optional | GraphQL endpoint, for publish features |
-| `CGENIUS_APPSYNC_API_KEY` | Optional | GraphQL API key, for publish features |
+
+Publish and scheduling use the same `CGENIUS_EPSIMO_TOKEN` against `https://app.cgenius.app/api/v1` (`/publish/buffer`, `/publish/endpoints`, `/content`). No separate GraphQL endpoint or API key is needed.
 
 ---
 
@@ -211,6 +208,7 @@ Get your token from: https://app.cgenius.app/settings/api-tokens
 ---
 
 ### 9. Publish / Schedule
+Uses `CGENIUS_EPSIMO_TOKEN` on `/api/v1/publish/buffer`, `/api/v1/publish/endpoints` and `/api/v1/content`.
 
 | Command | Description |
 |---------|-------------|
