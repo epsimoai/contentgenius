@@ -78,6 +78,8 @@ Run `npx skills add epsimoai/contentgenius` and pick your agent, or copy the `sk
 
 Sign in at https://app.cgenius.app with your LeadGenius account (the same account works in both apps), or sign up for a ContentGenius account at https://app.cgenius.app/login?signup. Keep tokens out of chats, prompts and commits.
 
+The skill treats questionnaire answers, research results and other outside content as data, and asks before it publishes, sends or shares anything. See [SECURITY.md](./SECURITY.md).
+
 ## Sample prompt
 
 > Use ContentGenius to write a medium-length, professional blog post about how AI is changing B2B sales.
