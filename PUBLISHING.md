@@ -96,7 +96,7 @@ skills.sh is the official Claude Code skill marketplace where users discover ski
 Generate professional content, proposals, and shareable client questionnaires with AI
 
 **Long Description**:
-Complete AI-powered content creation and proposal generation system for Claude Code. Generate emails, blog posts, social media content, commercial proposals, and PowerPoint presentations with simple commands. Create shareable questionnaire links for client intake forms that require no login. Includes a complete 3-stage proposal pipeline with market research integration.
+Complete AI-powered content creation and proposal generation system for Claude Code. Generate emails, blog posts, social media content, commercial proposals, and PowerPoint presentations with simple commands. Create shareable questionnaire links for client intake forms that require no login; the agent treats the answers as outside content and reads them only when you ask. Includes a complete 3-stage proposal pipeline with market research integration.
 
 **Key Features**:
 - 🚀 AI content generation (email, blog, social, proposals, PPTX)
@@ -105,7 +105,7 @@ Complete AI-powered content creation and proposal generation system for Claude C
 - 🎨 Custom branding support
 - ⚡ Async processing for long operations
 - 📧 Email notifications
-- 🔄 Auto-proposal generation
+- 🔄 Proposal drafts from questionnaire answers, when you ask
 
 **Commands**:
 - `/contentgenius email <topic>` - Generate professional emails
@@ -125,7 +125,7 @@ Complete AI-powered content creation and proposal generation system for Claude C
 
 **Configuration Required**:
 - CGENIUS_EPSIMO_TOKEN (required)
-- CGENIUS_PROJECT_TOKEN (optional, for async)
+- CGENIUS_ASSISTANT_ID (required)
 - CGENIUS_API_BASE_URL (optional, defaults provided)
 
 **Links**:
